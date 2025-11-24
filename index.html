@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSM Tech Celebration</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: purple;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    h1 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 20px;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff0055, 0 0 20px #ff0055; }
+      to { text-shadow: 0 0 20px #ff77aa, 0 0 30px #ff77aa; }
+    }
+
+    button {
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff0055, #ff7700);
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(255, 0, 80, 0.5);
+      transition: 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #counter {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      opacity: 0.9;
+      color: #000000;
+    }
+       #phraseBox {
+        margin-top: 25px;
+        font-size: 26px;
+        color: #ffdd00;
+        min-height: 40px;
+    }
+
+    /* Enhanced Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 12px;
+      height: 12px;
+      background-color: hsl(var(--hue), 90%, 60%);
+      animation: fall var(--duration) linear forwards;
+      border-radius: 3px;
+      opacity: 0.9;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate(var(--x-move), 100vh) rotate(720deg);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>MSM Tech — We're Here to Be the Best</h1>
+  <button id="celebrateBtn">Celebrate!</button>
+  <div id="counter">Celebrations: 0</div>
+  <div id="phraseBox"></div>
+
+  <script>
+    const btn = document.getElementById("celebrateBtn");
+    const counter = document.getElementById("counter");
+
+    // Phrases rotation
+    const phrases = [
+        "Monty is the best 😂",
+        "Salman is doing so great job 😂",
+        "Migdad is the guy for this 😂",
+        "Monty, Salman & Migdad — unstoppable energy!",
+        "Success follows Monty, Salman, and Migdad wherever they go!",
+        "Monty, Salman, Migdad — the dream team that never stops!"
+    ];
+
+    let phraseIndex = 0;
+
+    function showPhrase() {
+        document.getElementById("phraseBox").innerText = phrases[phraseIndex];
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+    }
+
+    let clicks = Number(localStorage.getItem("msm_clicks")) || 0;
+    counter.textContent = `Clicks: ${clicks}`;
+
+    function createConfetti() {
+      for (let i = 0; i < 200; i++) {
+        const conf = document.createElement("div");
+        conf.classList.add("confetti");
+
+        conf.style.left = Math.random() * 100 + "vw";
+        conf.style.setProperty("--x-move", (Math.random() * 200 - 100) + "px");
+        conf.style.setProperty("--duration", (Math.random() * 3 + 3) + "s");
+        conf.style.setProperty("--hue", Math.floor(Math.random() * 360));
+
+        document.body.appendChild(conf);
+
+        setTimeout(() => conf.remove(), 6000);
+      }
+    }
+
+    btn.addEventListener("click", () => {
+      clicks++;
+      localStorage.setItem("msm_clicks", clicks);
+      counter.textContent = `Clicks: ${clicks}`;
+      showPhrase();
+      createConfetti();
+    });
+  </script>
+</body>
+</html>
